@@ -1,0 +1,6 @@
+# This section should not be commented (permanently ignore)
+.DS_Store
+.vscode
+
+# To ignore previously committed files, run:
+# git rm -r --cached .

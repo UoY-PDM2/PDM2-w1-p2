@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PDM2 - W1P1 - Exercise 3 (noughts and crosses)</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-4bw+/aepP/YC94hEpVNVgiZdgIC5+VKNBQNGCHeKRQN+PtmoHDEXuppvnDJzQIu9" crossorigin="anonymous">
+    <link rel="stylesheet" type="text/css" href="../lib/main-styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js" integrity="sha384-HwwvtgBNo3bZJJLYd8oVXjrBZt8cqVSpeBNS5n7C8IVInixGAoxmnlMuBnhbgrkm" crossorigin="anonymous"></script>
+    <script src="../lib/p5.js"></script>
+    <script src="../lib/addons/p5.sound.min.js"></script>
+  </head>
+
+  <body>
+    <h1>Exercise 3 - Noughts and crosses, with extra guidance</h1>
+    <p>Your sketch:</p>
+    <div class="guidance">
+        <h2>Instructions</h2>
+        <div>
+            <p>This version of Exercise 3 has starter code, more instructions, and more hints but it is still challenging! If you completed Exercise 3 on your own, you do not 
+                need to do this version as well.
+            </p>
+            <p>Your task is to implement noughts and crosses using a 2D array to represent the board. It will be a two 
+                player game, with the players taking turns to use the mouse to make their move. If you're not familiar with noughts and crosses, 
+                Google "noughts and crosses game" to play it online.
+            </p>
+            <p>Open up sketch.js. You will see some starter code. Take a few minutes to read the code that is already there, and 
+                all the comments.
+            </p>
+            <p>The most important variable in the file is <code>board</code>, a global array. This will become a 2D array representing the squares in a 3 x 3 
+            noughts and crosses board. The outer array will represent the rows, and each inner array will store the contents of each square 
+        on a row. Notice the constants at the top of the file. They can be used to fill the array.</p>
+            <h3>Step 1: Create the board</h3>
+            <p>In sketch.js, find the outline of a function called <code>createBoard()</code>. As described in the comments, 
+            this function should populate the 2D array with empty strings. You <em>could</em> just give it a hard-coded value 
+        as shown in the comments but to make your code more flexible, use nested for loops to fill the array inside the 
+    <code>createBoard()</code> function.<br></p>
+            <button class="btn btn-primary hint" type="button" data-bs-toggle="collapse" data-bs-target="#hint1" aria-expanded="false" aria-controls="hint">
+                Hint
+            </button>
+            <div class="collapse" id="hint1">
+                <div class="card card-body">
+                    <p>Start by creating the rows. Write a <code>for</code> loop that will step through each 
+                        row in the finished board. You can use the <code>SIZE</code> constant to make your 
+                    <code>for</code> loop flexible.</p>
+                    <p>Inside the <code>for</code> loop, push an empty array into <code>board</code>.</p>
+                    <p>You haven't drawn anything yet, so test your code by printing the <code>board</code> at 
+                        the end of the function. You should see an array that contains 3 empty arrays.</p>
+                    <p>Next, add a second <code>for</code> loop inside the first. This one should count through 
+                    each cell (or square) in a row. Make the value of each cell an empty string. You can use 
+                the <code>EMPTY</code> constant. There are several different ways to do this.</p>
+                        <p>Test your code by printing the <code>board</code> array at the end of the function. 
+                        It should contain 3 arrays, each of which contains 3 empty strings.</p>
+                </div>
+            </div>
+            <div><br></div>
+            <h3>Step 2: Draw the board</h3>
+            <p>In sketch.js, find the outline of a function called <code>drawBoard()</code>. The purpose of this 
+            function is to draw the lines that represent the board and to display the contents of 
+            the <code>board</code> array. You will need two nested <code>for</code> loops to draw the text.<br></p>
+            <button class="btn btn-primary hint" type="button" data-bs-toggle="collapse" data-bs-target="#hint2" aria-expanded="false" aria-controls="hint">
+                Hint
+            </button>
+            <div class="collapse" id="hint2">
+                <div class="card card-body">
+                    <p>Consider temporarily modifying 
+                        the <code>createBoard()</code> function to fill the <code>board</code> array with text 
+                    you can see.</p>
+                    <p>Again, you will need two nested <code>for</code> loops to iterate through each 
+                        item in <code>board</code>: an outer loop for the rows, and 
+                    an inner loop for each cell in a row. This is very similar to what you did in the previous 
+                step.</p>
+                    <p>Inside the inner <code>for</code> loop, use the <code>text()</code> function to display 
+                        the cell's value. Positioning the text requires a bit of maths. There is a very similar 
+                    example in the arrays2D sketch from Week 1 Lecture 1 (see the example code repo).</p>
+                </div>
+            </div>
+            <div><br></div>
+            <h3>Step 3: Finish <code>mouseClicked()</code></h3>
+            <p>The <code>mouseClicked()</code> function has been partially implemented. The first two lines of code in the function works out 
+                which cell on the board the player clicked on. Add some code that checks if they clicked on an empty cell. If so, place their mark (either "X" 
+                or "O") and redraw the board.<br></p>
+
+            <button class="btn btn-primary hint" type="button" data-bs-toggle="collapse" data-bs-target="#hint3" aria-expanded="false" aria-controls="hint">
+                Hint
+            </button>
+            <div class="collapse" id="hint3">
+                <div class="card card-body">
+                    <p>The <code>row</code> and <code>col</code> variables are array indicies. Assuming the 
+                        <code>board</code> array has been filled correctly, you can use them as shown below to get the value 
+                        stored in the cell the player clicked on:</p>
+                        <pre>board[row][col]</pre>
+                    <p>To redraw the board, call the <code>drawBoard()</code> function.</p>
+                </div>
+            </div>
+            <div><br></div>
+            <h3>Step 4: Implement <code>checkWinner()</code></h3>
+            <p>Find the <code>checkWinner()</code> function in sketch.js. Add logic that will check if the current player 
+                has a complete line of three marks in any direction. The function should return <code>true</code> if they have a line and <code>false</code> if not.<br></p>
+
+            <button class="btn btn-primary hint" type="button" data-bs-toggle="collapse" data-bs-target="#hint4" aria-expanded="false" aria-controls="hint">
+                Hint
+            </button>
+            <div class="collapse" id="hint4">
+                <div class="card card-body">
+                    <p>This is the trickiest part of the exercise! There are several possible ways to implement this function. You may find 
+                        it helpful to tackle each possible way to win separately e.g. a horizontal line, a vertical line, or a diagonal line. 
+                        Some example winning boards are shown below.
+                    </p>
+                    <p>Player 1 wins with a horizontal line:</p>
+                    <pre>[["", "", ""], ["X", "X", "X"], ["", "", ""]]</pre>
+                    <p>Player 2 wins with a vertical line:</p>
+                    <pre>[["", "", "O"], ["", "", "O"], ["", "", "O"]]</pre>
+                    <p>Player 1 wins with a diagonal line:</p>
+                    <pre>[["X", "", ""], ["", "X", ""], ["", "", "X"]]</pre>
+                </div>
+            </div>
+            <div><br></div>
+            <p>This is no check file for this exercise.</p>
+            <p>Example output (try to make yours look better!):</p>
+            <p>
+                <video width="300" height="300" controls>
+                    <source src="./assets/3star.mov" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </p>
+        </div>
+    </div>
+    <script src="sketch.js"></script>
+  </body>
+</html>
