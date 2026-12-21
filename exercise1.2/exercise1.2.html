@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PDM2 - W1P2 - Exercise 1.2</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-4bw+/aepP/YC94hEpVNVgiZdgIC5+VKNBQNGCHeKRQN+PtmoHDEXuppvnDJzQIu9" crossorigin="anonymous">
+    <link rel="stylesheet" type="text/css" href="../lib/main-styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js" integrity="sha384-HwwvtgBNo3bZJJLYd8oVXjrBZt8cqVSpeBNS5n7C8IVInixGAoxmnlMuBnhbgrkm" crossorigin="anonymous"></script>
+    <script src="../lib/p5.js"></script>
+    <script src="../lib/addons/p5.sound.min.js"></script>
+  </head>
+
+  <body>
+    <h1>Exercise 1.1</h1>
+    <p>Your sketch:</p>
+    <div class="guidance">
+        <h2>Instructions</h2>
+        <div>
+            <p>Your task is to implement two custom sort functions to sort an array of playing card options by suit and by value.</p>
+            <p>The code to create and display the deck has been written for you. Open sketch.js and take a few minutes to read through it. In 
+                particular, look at the <code>Card</code> class to see what its properties are--you will need to use these in your sorting functions.
+            </p>
+            <p>Add the following functionality:</p>
+            <ul>
+                <li>When the "s" key is pressed, sort the cards in ascending order by their suit (clubs &#8594; diamonds &#8594; hearts &#8594; spades). 
+                    If two cards have the same suit, sort by value in ascending order e.g. the two of clubs would come before the three of clubs.
+                </li>
+                <li>
+                    When the "v" key is pressed, sort the cards in ascending order by their value. If two cards have the same value, sort them by 
+                    suit e.g. the 4 of diamonds would come before the 4 of spades.
+                </li>
+            </ul>
+            <p>Run the check file to unit test your function implementations.
+            </p>
+            <p>Expected output:</p>
+            <p>
+                <video width="614" height="455" controls>
+                    <source src="./assets/exercise1.2.mov" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </p>
+        </div>
+        <div>
+            <button class="btn btn-primary hint" type="button" data-bs-toggle="collapse" data-bs-target="#hint" aria-expanded="false" aria-controls="hint">
+                Hint
+            </button>
+            <div class="collapse" id="hint">
+                <div class="card card-body">
+                    <p>You will need two functions to implement the custom sorting behaviour, one for each bullet point in the instructions. As with all 
+                        custom sorting functions, your functions should take two arguments, <code>a</code> and <code>b</code>. In this context, <code>a</code> and <code>b</code> will 
+                        be two <code>Card</code> objects in the <code>deck</code> array. Each function should return a negative number if <code>a</code> is less 
+                        than <code>b</code>, a positive number if <code>b</code> is less than <code>a</code>, and 0 if the two cards are equal.
+                    </p>
+                    <p>To decide which card should come first, you will need to compare their properties. Remember that you can use dot notation to access an object's properties. For example, 
+                        the code snippet below compares the suits:
+                    </p>
+<pre>
+if (a.suit &lt; b.suit) {
+    // a is less than b
+}
+</pre>
+                    <p>Implement the <code>keyPressed()</code> function and add some logic that will use the appropriate sort method when the "s" and "v" keys are pressed. You can 
+                    use the syntax shown in lecture: <code>arrayName.sort(customSortFunctionName);</code></p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="sketch.js"></script>
+  </body>
+</html>

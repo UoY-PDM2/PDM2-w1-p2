@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PDM2 - W1P2 - Exercise 1.1</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-4bw+/aepP/YC94hEpVNVgiZdgIC5+VKNBQNGCHeKRQN+PtmoHDEXuppvnDJzQIu9" crossorigin="anonymous">
+    <link rel="stylesheet" type="text/css" href="../lib/main-styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js" integrity="sha384-HwwvtgBNo3bZJJLYd8oVXjrBZt8cqVSpeBNS5n7C8IVInixGAoxmnlMuBnhbgrkm" crossorigin="anonymous"></script>
+    <script src="../lib/p5.js"></script>
+    <script src="../lib/addons/p5.sound.min.js"></script>
+  </head>
+
+  <body>
+    <h1>Exercise 1.1</h1>
+    <p>Your sketch:</p>
+    <div class="guidance">
+        <h2>Instructions</h2>
+        <div>
+            <p>This exercise will introduce some new syntax that is useful for implementing 
+                callback functions. sketch.js contains the starter code for a simple data visualiser. Read 
+            through the code to understand what it does.</p>
+            <p>Find the empty function called <code>sortAscending()</code>. This will implement basic numerical 
+            sort, just like you saw in lecture. Complete the function using the information in the JSDoc provided.</p>
+            <p>To use the custom sort function to sort the <code>data</code> array, you would pass it to 
+                JavaScript's array <code>sort()</code> method like this:</p>
+            <pre>
+data.sort(sortAscending);
+            </pre>
+            <p>However, the aim of the sketch is to sort the array when the user clicks the "Sort Ascending" button. This 
+            requires some new syntax--the anonymous function. Add a <code>mousePressed()</code> event 
+            listener for the <code>ascButton</code> at the end of the <code>createButtons()</code> function:</p>
+            <pre>
+ascButton.mousePressed()
+            </pre>
+<p>The event listener should call the <code>sort</code> method so that the array is sorted when the button is pressed. 
+    Last semester, you learned to pass callback functions to button event listeners by passing just the name 
+    of the function to the <code>mousePressed()</code> method. This won't work when you need to call a method, particularly 
+    when the method expects an argument. Try each of the following one at a time to see what happens:</p>
+            <pre>
+ascButton.mousePressed(data.sort); // Causes an error message
+ascButton.mousePressed(data.sort(sortAscending)); // Causes the array to be sorted as soon as the page loads
+            </pre>
+<p>When you need to use a callback function or method that expects an argument, wrap it in an <em>anonymous function</em>--a 
+function that doesn't have a name. There are two syntax options. Pick the one you like best:</p>
+<pre>
+// Arrow function syntax:
+ascButton.mousePressed(() => {
+    data.sort(sortAscending)
+});
+
+// Traditional function syntax:
+ascButton.mousePressed(function () {
+    data.sort(sortAscending);
+})
+</pre>
+<p>The shuffle button has already been implemented so you can see an example of this syntax in action.</p>
+<p>Implement the <code>sortDescending()</code> function and connect it to the <code>descButton</code> to complete the sketch.</p>
+            <p>Run the check file to unit test your function implementations.
+            </p>
+            <p>Expected output:</p>
+            <p>
+                <video width="614" height="455" controls>
+                    <source src="./assets/exercise1.1.mov" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </p>
+        </div>
+        <div>
+            <button class="btn btn-primary hint" type="button" data-bs-toggle="collapse" data-bs-target="#hint" aria-expanded="false" aria-controls="hint">
+                Hint
+            </button>
+            <div class="collapse" id="hint">
+                <div class="card card-body">
+                    <p>The implementation of the <code>sortAscending()</code> function is exactly the same as in lecture. Try to complete it yourself without 
+                    looking at the solution.</p>
+                    <p>The <code>sortDescending()</code> function needs to do the opposite to the <code>sortAscending()</code> function. Both functions should 
+                    be very simple!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="sketch.js"></script>
+  </body>
+</html>
